@@ -1,0 +1,31 @@
+import sys
+
+# Student Grade Evaluation Program
+
+# Accept marks of 5 subjects from command-line arguments
+if len(sys.argv) == 6:
+    marks = [float(mark) for mark in sys.argv[1:]]
+else:
+    print("Invalid number of arguments. Please provide 5 marks.")
+    sys.exit(1)
+
+# Calculate average
+average = sum(marks) / 5
+
+# Determine grade
+if average >= 90:
+    grade = 'A'
+elif average >= 75:
+    grade = 'B'
+elif average >= 60:
+    grade = 'C'
+elif average >= 40:
+    grade = 'D'
+else:
+    grade = 'Fail'
+
+# Display results
+print("\n--- Student Grade Evaluation ---")
+print(f"Marks: {marks}")
+print(f"Average Marks: {average:.2f}")
+print(f"Grade: {grade}")
